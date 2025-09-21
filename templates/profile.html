@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">Profile</h2>
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" value="{{ user.username }}" readonly class="w-full p-2 mb-4 border rounded bg-gray-100">
+
+        <label>Email</label>
+        <input type="email" value="{{ user.email }}" readonly class="w-full p-2 mb-4 border rounded bg-gray-100">
+
+        <label>Interests</label>
+        <textarea name="interests" class="w-full p-2 mb-4 border rounded">{{ user.interests }}</textarea>
+
+        <label>Skills</label>
+        <textarea name="skills" class="w-full p-2 mb-4 border rounded">{{ user.skills }}</textarea>
+
+        <label>Academic Background</label>
+        <textarea name="academic" class="w-full p-2 mb-4 border rounded">{{ user.academic_background }}</textarea>
+
+        <label>Career Goals</label>
+        <textarea name="career_goals" class="w-full p-2 mb-4 border rounded">{{ user.career_goals }}</textarea>
+
+        <label>Language</label>
+        <select name="language" class="w-full p-2 mb-4 border rounded">
+            <option value="en" {% if user.language=='en' %}selected{% endif %}>English</option>
+            <option value="ta" {% if user.language=='ta' %}selected{% endif %}>Tamil</option>
+        </select>
+
+        <button type="submit" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Update Profile</button>
+    </form>
+</div>
+{% endblock %}

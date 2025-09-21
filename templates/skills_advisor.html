@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-3xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">Skills Advisor</h2>
+    <p class="mb-4">Ask questions about skills, learning paths, or career-related development.</p>
+
+    <form id="skills-form" class="mb-6">
+        <textarea name="question" required class="w-full p-2 mb-4 border rounded" placeholder="Type your question here..."></textarea>
+        <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Get AI Recommendation</button>
+    </form>
+
+    <div id="skills-result" class="mt-4">
+        <h3 class="text-xl font-bold mb-2">AI Response</h3>
+        <div id="skills-response" class="text-gray-700"></div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function(){
+    $('#skills-form').submit(function(e){
+        e.preventDefault();
+        $.ajax({
+            url: "{{ url_for('ask_question') }}",
+            type: "POST",
+            contentType: 'application/json',
+            data: JSON.stringify({ question: $(this).find('textarea[name="question"]').val() }),
+            success: function(response){
+                $('#skills-response').html(response.answer.replace(/\n/g,'<br>'));
+            },
+            error: function(xhr, status, error){
+                alert("Error: " + error);
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

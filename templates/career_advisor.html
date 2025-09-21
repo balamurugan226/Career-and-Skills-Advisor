@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">Career Advisor Dashboard</h2>
+
+    <form method="POST" class="mb-6">
+        <label>Interests</label>
+        <textarea name="interests" required class="w-full p-2 mb-4 border rounded">{{ user.interests }}</textarea>
+
+        <label>Skills</label>
+        <textarea name="skills" required class="w-full p-2 mb-4 border rounded">{{ user.skills }}</textarea>
+
+        <label>Academic Background</label>
+        <textarea name="academic" required class="w-full p-2 mb-4 border rounded">{{ user.academic_background }}</textarea>
+
+        <label>Career Goals</label>
+        <textarea name="career_goals" class="w-full p-2 mb-4 border rounded">{{ user.career_goals }}</textarea>
+
+        <label>Language</label>
+        <select name="language" class="w-full p-2 mb-4 border rounded">
+            <option value="en" {% if user.language=='en' %}selected{% endif %}>English</option>
+            <option value="ta" {% if user.language=='ta' %}selected{% endif %}>Tamil</option>
+        </select>
+
+        <button type="submit" class="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700">Generate AI Recommendation</button>
+    </form>
+
+    {% if result %}
+        <h3 class="text-xl font-bold mb-2">AI Recommendation</h3>
+        {% for heading, section in sections.items() %}
+            <div class="mb-4 p-4 border-l-4 border-{{ section.color }}-600 bg-{{ section.color }}-50 rounded">
+                <h4 class="font-semibold">{{ heading }}</h4>
+                <p class="mt-1">{{ section.content|nl2br }}</p>
+            </div>
+        {% endfor %}
+        <p class="text-gray-600 mt-2">Total Recommendations: {{ total_recommendations }}</p>
+    {% endif %}
+</div>
+{% endblock %}

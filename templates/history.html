@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+    <h2 class="text-2xl font-bold mb-4">AI Recommendations History</h2>
+    {% if recommendations %}
+        {% for rec in recommendations %}
+            <div class="mb-4 p-4 border rounded bg-gray-50">
+                <p class="text-gray-600 text-sm">Generated at: {{ rec.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p class="mt-2">{{ rec.ai_response|nl2br }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No history available.</p>
+    {% endif %}
+</div>
+{% endblock %}
