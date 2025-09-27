@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto mt-8 bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-bold mb-4">Generate Skill Quiz</h2>
+  <form method="post">
+    <label class="block mb-2">Select Skill:</label>
+    <input name="skill" class="w-full border px-3 py-2 mb-4" placeholder="e.g. JavaScript" required>
+    <button class="bg-blue-600 text-white px-4 py-2 rounded">Generate Quiz</button>
+  </form>
+</div>
+{% endblock %}

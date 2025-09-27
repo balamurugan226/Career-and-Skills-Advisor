@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+  <div class="bg-gradient-to-r from-green-400 to-green-600 rounded-lg p-6 text-white shadow">
+    <h2 class="text-2xl font-semibold">Welcome back, {{ user.username }}! <span>👋</span></h2>
+    <p>Your personalized career journey dashboard</p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white rounded shadow p-6">
+      <h3 class="text-lg font-semibold mb-2">Placement Readiness</h3>
+      <p class="text-3xl font-bold text-green-700 mb-2">{{ profile_completeness }}%</p>
+      <progress value="{{ profile_completeness }}" max="100" class="w-full h-4 rounded bg-green-100" style="accent-color: #2f855a;"></progress>
+    </div>
+
+    <div class="bg-white rounded shadow p-6">
+      <h3 class="text-lg font-semibold mb-2">AI Recommendations</h3>
+      <p class="text-3xl font-bold">{{ recommendations_count }}</p>
+    </div>
+
+    <div class="bg-white rounded shadow p-6">
+      <h3 class="text-lg font-semibold mb-2">Profile Status</h3>
+      {% if profile_status == "Complete" %}
+      <p class="text-purple-700 font-extrabold text-xl">Complete</p>
+      {% else %}
+      <p class="text-orange-600 font-extrabold text-xl">Incomplete</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-7 gap-4">  <!-- changed cols from 6 to 7 -->
+    <a href="{{ url_for('career_advisor') }}" class="bg-green-200 text-green-900 py-3 rounded-md text-center font-semibold hover:bg-green-300 transition">🎯 Get Career Advice</a>
+    <a href="{{ url_for('skills_advisor') }}" class="bg-blue-200 text-blue-900 py-3 rounded-md text-center font-semibold hover:bg-blue-300 transition">💪 Skills Assessment</a>
+    <a href="{{ url_for('profile') }}" class="bg-purple-200 text-purple-900 py-3 rounded-md text-center font-semibold hover:bg-purple-300 transition">⚙️ Update Profile</a>
+    <a href="{{ url_for('resume') }}" class="bg-blue-400 text-white py-3 rounded-md text-center font-semibold hover:bg-blue-500 transition">📄 Upload Resume</a>
+    <a href="{{ url_for('jobs') }}" class="bg-gray-400 text-white py-3 rounded-md text-center font-semibold hover:bg-gray-500 transition">🔍 Find Jobs</a>
+    <a href="{{ url_for('history') }}" class="bg-yellow-300 text-yellow-900 py-3 rounded-md text-center font-semibold hover:bg-yellow-400 transition">📈 View History</a>
+
+    <!-- ✅ New AI Mock Interview Button -->
+    <a href="{{ url_for('mock_interview') }}" class="bg-purple-200 text-purple-900 py-3 rounded-md text-center font-semibold hover:bg-purple-300 transition">
+      🎤 AI Mock Interview Practice
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,16 +1,78 @@
 {% extends "base.html" %}
+
 {% block content %}
-<div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
-    <h2 class="text-2xl font-bold mb-4">AI Recommendations History</h2>
-    {% if recommendations %}
-        {% for rec in recommendations %}
-            <div class="mb-4 p-4 border rounded bg-gray-50">
-                <p class="text-gray-600 text-sm">Generated at: {{ rec.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
-                <p class="mt-2">{{ rec.ai_response|nl2br }}</p>
-            </div>
-        {% endfor %}
-    {% else %}
-        <p>No history available.</p>
-    {% endif %}
+<div class="max-w-4xl mx-auto mt-8">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">📜 Recommendation History</h1>
+
+  {% if recommendations %}
+    <div class="space-y-6">
+      {% for rec in recommendations %}
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+        <button type="button" class="w-full flex items-center justify-between bg-gray-100 p-4 focus:outline-none toggle-card" data-target="card-{{ rec.id }}">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-700">Recommendation #{{ loop.revindex }}</h2>
+            <p class="text-sm text-gray-500">{{ rec.created_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+          </div>
+          <svg class="w-6 h-6 text-gray-700 transition-transform" id="icon-card-{{ rec.id }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div id="card-{{ rec.id }}" class="p-6 hidden bg-white prose max-w-none">
+          {% set content = rec.ai_response|replace('**', '')|replace('\n\n', '\n')|replace('## 🎯 TOP 3 CAREER MATCHES', '\n## CAREER MATCHES')|replace('## 💪 SKILLS TO DEVELOP', '\n## SKILLS TO DEVELOP')|replace('## 📚 RECOMMENDED LEARNING PATH', '\n## LEARNING PATH')|replace('## 🚀 NEXT 3 ACTION STEPS', '\n## ACTION STEPS') %}
+          {% set lines = content.split('\n') %}
+          {% set section = '' %}
+          {% for line in lines %}
+            {% if '## CAREER MATCHES' in line %}
+              {% set section = 'career' %}
+              <h3 class="text-blue-600 font-bold text-lg pt-4">🎯 Top 3 Career Matches</h3>
+            {% elif '## SKILLS TO DEVELOP' in line %}
+              {% set section = 'skills' %}
+              <h3 class="text-green-600 font-bold text-lg pt-4">💪 Skills to Develop</h3>
+            {% elif '## LEARNING PATH' in line %}
+              {% set section = 'learning' %}
+              <h3 class="text-purple-600 font-bold text-lg pt-4">📚 Recommended Learning Path</h3>
+            {% elif '## ACTION STEPS' in line %}
+              {% set section = 'actions' %}
+              <h3 class="text-orange-600 font-bold text-lg pt-4">🚀 Next 3 Action Steps</h3>
+            {% else %}
+              {% if section == 'career' %}
+                <p class="text-blue-800 leading-relaxed">{{ line|replace('*', '•') }}</p>
+              {% elif section == 'skills' %}
+                <p class="text-green-800 leading-relaxed">{{ line|replace('*', '•') }}</p>
+              {% elif section == 'learning' %}
+                <p class="text-purple-800 leading-relaxed">{{ line|replace('*', '•') }}</p>
+              {% elif section == 'actions' %}
+                <p class="text-orange-800 leading-relaxed">{{ line|replace('*', '•') }}</p>
+              {% else %}
+                <p>{{ line }}</p>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center text-gray-600">No history available yet. Generate recommendations first to see them here.</p>
+  {% endif %}
 </div>
+
+<script>
+  document.querySelectorAll('.toggle-card').forEach(button => {
+    button.addEventListener('click', () => {
+      const targetId = button.getAttribute('data-target');
+      const content = document.getElementById(targetId);
+      const icon = document.getElementById('icon-' + targetId);
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    });
+  });
+</script>
+
+<style>
+  .prose p {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+</style>
 {% endblock %}

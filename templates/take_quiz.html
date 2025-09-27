@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-8 bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-bold mb-4">Quiz: {{ quiz.skill_name }}</h2>
+  <form method="post">
+    {% for idx, q in enumerate(quiz.questions) %}
+      <div class="mb-4">
+        <p class="font-semibold">{{ idx+1 }}. {{ q.q }}</p>
+        {% for choice_idx, choice in enumerate(q.choices) %}
+          <label class="block">
+            <input type="radio" name="ans_{{idx}}" value="{{ choice_idx }}" required>
+            {{ choice }}
+          </label>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <button class="bg-green-600 text-white px-4 py-2 rounded">Submit Answers</button>
+  </form>
+</div>
+{% endblock %}

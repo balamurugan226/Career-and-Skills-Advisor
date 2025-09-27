@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-xl mx-auto mt-8 bg-white rounded-lg shadow p-6">
+  <h2 class="text-2xl font-bold mb-6 text-center">AI Mock Interview</h2>
+
+  <form method="post" class="space-y-4" id="mock-interview-form">
+
+    {% if not question %}
+      <label for="skill" class="block font-semibold">Enter skill or domain to start:</label>
+      <input id="skill" name="skill" required type="text" placeholder="e.g. Python, JavaScript" class="w-full border rounded p-2" value="{{ skill or '' }}" />
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Start Interview</button>
+
+    {% else %}
+      <input type="hidden" name="skill" value="{{ skill }}" />
+      <input type="hidden" name="question" value="{{ question }}" />
+
+      <p class="font-semibold">Question:</p>
+      <div class="mb-2 p-3 border rounded bg-gray-100">{{ question }}</div>
+
+      <label for="answer" class="block font-semibold mb-2">Your Answer:</label>
+      <textarea id="answer" name="answer" rows="5" required class="w-full border rounded p-2" placeholder="Type your answer or use voice input"></textarea>
+
+      <button type="button" id="voice-button" class="bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700 mr-4">
+        🎤 Start Voice Input
+      </button>
+      <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Submit Answer</button>
+    {% endif %}
+  </form>
+
+  {% if feedback %}
+  <div class="mt-8 p-4 bg-yellow-100 border border-yellow-300 rounded">
+    <h3 class="font-semibold mb-2">Feedback on your answer:</h3>
+    <p>{{ feedback }}</p>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  const voiceBtn = document.getElementById('voice-button');
+  const answerInput = document.getElementById('answer');
+  if (voiceBtn && answerInput) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      voiceBtn.disabled = true;
+      voiceBtn.textContent = "Voice input not supported";
+    } else {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      voiceBtn.addEventListener('click', () => {
+        if (voiceBtn.dataset.listening === "true") {
+          recognition.stop();
+          voiceBtn.dataset.listening = "false";
+          voiceBtn.textContent = "🎤 Start Voice Input";
+        } else {
+          recognition.start();
+          voiceBtn.dataset.listening = "true";
+          voiceBtn.textContent = "🎤 Listening...";
+        }
+      });
+
+      recognition.addEventListener('result', event => {
+        const transcript = event.results[0][0].transcript;
+        answerInput.value = transcript;
+      });
+
+      recognition.addEventListener('end', () => {
+        voiceBtn.dataset.listening = "false";
+        voiceBtn.textContent = "🎤 Start Voice Input";
+      });
+
+      recognition.addEventListener('error', event => {
+        console.error('Speech recognition error', event.error);
+        voiceBtn.dataset.listening = "false";
+        voiceBtn.textContent = "🎤 Start Voice Input";
+      });
+    }
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto mt-10 p-6 bg-white rounded shadow">
+
+  <h2 class="text-2xl font-bold mb-6 text-center">Upload Your Resume (PDF)</h2>
+
+  <form method="POST" enctype="multipart/form-data" class="mb-6">
+    <label for="resume_file" class="block mb-2 font-semibold">Select PDF File:</label>
+    <input type="file" id="resume_file" name="resume_file" accept="application/pdf" required class="border rounded p-2 w-full" />
+    <button type="submit" class="mt-4 px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded font-semibold">
+      Upload Resume
+    </button>
+  </form>
+
+  {% if feedback_sections %}
+    <section class="bg-gray-50 p-6 rounded border border-gray-300">
+      <h3 class="text-xl font-bold mb-4">AI Resume Feedback</h3>
+
+      {% if feedback_sections.overall_impression %}
+        <article class="mb-4">
+          <h4 class="font-semibold text-gray-700 mb-1">Overall Impression:</h4>
+          <p>{{ feedback_sections.overall_impression | nl2br }}</p>
+        </article>
+      {% endif %}
+
+      {% if feedback_sections.section_feedback %}
+        <article class="mb-4">
+          <h4 class="font-semibold text-gray-700 mb-1">Section-by-Section Feedback:</h4>
+          <p>{{ feedback_sections.section_feedback | nl2br }}</p>
+        </article>
+      {% endif %}
+
+      {% if feedback_sections.missing_skills %}
+        <article class="mb-4">
+          <h4 class="font-semibold text-gray-700 mb-1">Missing Skills and Areas to Highlight:</h4>
+          <p>{{ feedback_sections.missing_skills | nl2br }}</p>
+        </article>
+      {% endif %}
+
+      {% if feedback_sections.quantification %}
+        <article class="mb-4">
+          <h4 class="font-semibold text-gray-700 mb-1">Quantification Opportunities:</h4>
+          <p>{{ feedback_sections.quantification | nl2br }}</p>
+        </article>
+      {% endif %}
+
+      {% if feedback_sections.final_recommendations %}
+        <article>
+          <h4 class="font-semibold text-gray-700 mb-1">Final Recommendations:</h4>
+          <p>{{ feedback_sections.final_recommendations | nl2br }}</p>
+        </article>
+      {% endif %}
+    </section>
+  {% endif %}
+
+</div>
+{% endblock %}

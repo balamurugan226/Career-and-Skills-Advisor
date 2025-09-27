@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-8 bg-white p-6 rounded shadow">
+  <h2 class="text-xl font-bold mb-4">Your Score: {{ score }}%</h2>
+  <ul class="space-y-4">
+    {% for f in feedback %}
+      <li class="p-4 rounded border {{ 'border-green-300 bg-green-50' if f.is_correct else 'border-red-300 bg-red-50' }}">
+        <p class="font-semibold">{{ f.q }}</p>
+        <p>Your Answer: {{ f.your }}</p>
+        {% if not f.is_correct %}<p>Correct Answer: {{ f.correct }}</p>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  <a href="{{ url_for('dashboard') }}" class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded">Back to Dashboard</a>
+</div>
+{% endblock %}
